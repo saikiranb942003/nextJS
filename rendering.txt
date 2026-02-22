@@ -1,0 +1,43 @@
+// csr (client side rendering) : 
+-> the page shell(js bundle) is sent to the browser and the browser runs js to fetch data and render the ui 
+-> initial html is mininal (often just empty <div> ) so not great for seo 
+-> any react component marked as client component (use client) that fetches inside useeffect or similar runs in 
+the client 
+-> good for widgets dashboard, behind auth or uis that require heavy interactivity and dont need 
+to be indexed 
+-> fast interactions (once loaded) simple data fetching patterns useeffect 
+-> keeps server logic minimal 
+
+// ssr (server side rendering) 
+-> every request is processed by the server which runs react code and returns fully rendered html to the browser '
+-> great for pages that is seo friendly 
+// how next implements ssr 
+-> pages router: 
+-> app router: server components by default,  
+-> fresh data on evry request 
+-> good seo and good initial paint(the browser receives html) 
+-> server can check auth cookies and return resonilised html 
+
+
+// ssg : static site generation 
+-> pages are rendered for html at build time 
+-> the output is plain html + minimal js , no server rendering at request time 
+-> extremly fast and low cost (served from cdn) 
+-> faster ttbd and great caching (served as static files from cdn) 
+-> low server cost : ideal for blogs, marketing pages, docs 
+-> content only updates when you rebuild (unless u use isr) 
+-> not suitable for per-request personilization 
+
+// isr (incremental static regeneration) 
+-> a hybrid : pages are served statically from cdn but can be re-generated so static content becomes fresh 
+without a full rebuild 
+-> you get the performance of ssg and the freshness of ssr 
+-> static performance and periodic freshness 
+-> low cost (pages only regenerate when stale or requested)
+-> need to handle stale content if our app is sensitive to immediate changes 
+
+
+
+
+
+

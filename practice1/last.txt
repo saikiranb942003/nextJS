@@ -1,0 +1,127 @@
+video - ,39,
+
+// create next app 
+npx create-next-app@latest my-next-app
+
+
+
+// route groups 
+-> we use () for route groups 
+-> we use come in handy to create a rout group we
+simply wrap the folder name in
+parenthesis so rename o folder add
+parenthesis and O inside it this tells
+next to treat this folder as an
+organizational tool only excluding it from the URL path 
+-> we use parenthesis to avoid that folder name in the url so that withoutt using the folder name in the 
+url by just using the subfolder name we can get the resukts in the url
+// layouts 
+-> pages are route specific ui components
+ -> layout is ui that is shared between mutiple pages in our app such as header and footyer 
+
+// nested layouts 
+
+
+// mutiple root layout 
+-> route group usses: 
+organise our project structure without affecting urls 
+apply layouts selectively to specific parts of our app  
+
+// seo 
+-> routing metadata 
+-> the metadata api in nextjs is a poweful feature that lets us define metadata for each page 
+-> metadata ensures our content looks great when its shared or indexed by search engines 
+-> two ways to handle metadata in layout.tsx or page.tsx files 
+    -> exporyt statiic metadata object 
+    -> export a dynamic generateMetadata function
+
+configure metadata 
+// metadata rules 
+-> both layout.tsx and page.tsx can export metadata layout metadata applies to all its pages 
+while page metadata is specific to that page 
+-> metadata follows a top down order starting from root level 
+-> when metadata exists in muliple places along the route they merge together with page metadata 
+overridingg layout metadata for matching properties  
+
+// title metadata 
+-> the title feilds primary purpose is to define the document title 
+-> it can be either a string or an object  
+
+// Link component 
+-> for client side naviagtion next.js gives us the <Link> component 
+-> the Link component is a react component that extends the html <a> element and its the 
+primary way to navigate between the routes in next 
+
+// params and searchParams 
+-> for a given url 
+params is a promise that resolves to an object containing the dynamic route parameters 
+-> searchParams is a promise that resolves to an object containing the query paraeters (like fiilters and sorting) 
+-> async and await for server components (they dont support in client components) and use for client components 
+-> while page.tsx has access to both params and searchParams, layout.tsx only has access to params 
+
+// templates 
+-> templates are similar to layouts in that they are also ui shared between multiple pages in our app 
+-> when a user navigates between routes sharing a template we get a complete fresh start 
+    -> a new template component instane is mounted 
+    -> DOM element are recreated 
+    -> state is cleared 
+    -> effects are re-synchronized
+-> create template by exporting a default react component from a template.js or template.tsx file 
+-> like layouts, templates need to accept a children prop to render the nested route segment 
+
+// different files 
+page.tsxx 
+layout.tsx
+template.tsx
+not-found.tsx
+
+// loading.tsx : 
+-> this file helps us create loading states that users see while waiting for content to load in a specific route segment 
+-> the loading states appear instantly when navigating letting users know that the applicationj is responsive and actively loading content 
+  
+// error handling  
+-> it automatically wraps route segments and their nested children in a React error boundary 
+-> you can create custom error uis for specific segements using the file-system hierarchy 
+-> it isolates errors to affected segements while keeping the rest of our app functional 
+-> it enables you to attempt to recover from an error without requiring a full page reload 
+ 
+ // heirarchy 
+ <layout> 
+    <template> 
+        <ErrorBoundary >
+            <Suspense > 
+                <ErrorBoundary > 
+                    <Page /> 
+
+
+// parallel routes 
+-> parallel routes in next are defined using a feature known as "slots"
+-> slots help organise content in a modular way 
+-> to create a slot we use the '@folder' naming convention 
+-> each defined slot automatically becomes a prop in its corresponding layout.tsx file 
+
+// conditional routes 
+-> imagine we want to show different content based on whether a user logged in or not 
+-> we might want to display a dashboard for authenticated users byt show a login page for those whoe arent 
+
+// advanced routing patterns 
+1. parallel routes 
+2. intercepting routes : 
+    -> intercepting routes is an advanced routing mechanism that allows us to load a route from another part of our app 
+    within the current layout 
+    -> its particularly uselful when we want to display new content while keeping our user in the same context 
+    -> (.) to match segment on the same level 
+    -> (..) to match segment one level above 
+    -> (..)(..) to match segments two levels above 
+    -> (...) to match segemnt from the root app directory 
+
+// route handlers 
+-> the app router lets you create custom request handlers for your routes using a feature called route handlers 
+-> unlike page routes which gives us html content, route handlers let us build RESTful endpoints 
+with complete control over the response 
+-> think of it like building a node and express app 
+
+
+
+
+
